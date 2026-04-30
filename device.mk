@@ -126,7 +126,7 @@ PRODUCT_COPY_FILES += \
 
 # Linker
 PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
-    $(DEVICE_PATH)/configs/linker.config.json
+    $(LOCAL_PATH)/configs/linker.config.json
 
 # Media
 PRODUCT_COPY_FILES += \
