@@ -1,5 +1,4 @@
-# Unpinned blobs from duchamp_global-user 15 AP3A.240905.015.A2 OS2.0.209.0.VNLMIXM release-keys
-# duchamp: duchamp_global-user 14 UP1A.230905.011 V816.0.2.0.UNLMIXM release-keys
+# Unpinned blobs from TB373FU_ROW_OPEN_USER_M21.814_V_ZUI_17.0.04.266_ST_251120
 
 # AEE
 vendor/lib64/libaedv.so
