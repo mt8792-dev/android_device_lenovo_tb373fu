@@ -1,0 +1,6 @@
+# SKU
+ro.product.property_source_order=vendor,product,system_ext,system
+import /odm/etc/${ro.boot.hwc}.prop
+
+# Thermal
+persist.vendor.tracking.dfs=true

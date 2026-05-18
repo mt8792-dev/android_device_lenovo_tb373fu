@@ -47,7 +47,8 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'BTAudiosuspend', b'A2dpSuspended\x00'),
 
     ('vendor/lib64/mt6897/lib3a.ae.stat.so',
-     'vendor/lib64/libarmnn_ndk.mtk.vndk.so'): blob_fixup()
+     'vendor/lib64/libarmnn_ndk.mtk.vndk.so',
+     'vendor/lib64/libteei_daemon_vfs.so'): blob_fixup()
         .add_needed('liblog.so'),
 
     ('vendor/lib64/vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so',

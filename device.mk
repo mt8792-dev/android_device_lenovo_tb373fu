@@ -109,6 +109,27 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
+# Keymaster
+PRODUCT_PACKAGES += \
+    android.hardware.hardware_keystore_V3.xml
+
+# Keymaster messages
+PRODUCT_PACKAGES += \
+    libkeymaster_messages.vendor \
+    libkeymaster_portable.vendor
+
+# Keymint
+PRODUCT_PACKAGES += \
+    android.hardware.security.keymint-V3-ndk.vendor \
+    lib_android_keymaster_keymint_utils.vendor \
+    libcppbor_external.vendor \
+    libkeymint.vendor
+
+# Gatekeeper
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper@1.0-impl:64 \
+    android.hardware.gatekeeper@1.0-service
+
 # Fastbootd
 PRODUCT_PACKAGES += \
     fastbootd
@@ -121,7 +142,7 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek-recovery
 
 # HotwordEnrollement app permissions
-PRODUCT_COPY_FILES += \
+#PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
 
 # Linker
@@ -208,27 +229,19 @@ PRODUCT_PACKAGES += \
 # Properties
 include $(DEVICE_PATH)/vendor_logtag.mk
 
-# SKU
-PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/configs/sku/,$(TARGET_COPY_OUT_ODM)/etc)
-
 # Rootdir
 PRODUCT_PACKAGES += \
-    fstab.mt6897 \
-    fstab.mt6897.vendor_ramdisk \
-    init.batterysecret.rc \
+    fstab.mt8792 \
+    fstab.mt8792.vendor_ramdisk \
     init.connectivity.rc \
-    init.fingerprint.rc \
-    init.mi_thermald.rc \
-    init.mt6897.rc \
-    init.mt6897.power.rc \
-    init.mt6897.usb.rc \
+    init.mt8792.rc \
+    init.mt8792.usb.rc \
     init.project.rc \
     init.sensor_2_0.rc \
     ueventd.mtk.rc
 
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/rootdir/etc/init.recovery.mt6897.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6897.rc
+    $(DEVICE_PATH)/rootdir/etc/init.recovery.mt8792.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt8792.rc
 
 # Sensors TODO
 
@@ -272,6 +285,10 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
+
+PRODUCT_PACKAGES += \
+    init.debug.rc
+
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/lenovo/tb373fu/tb373fu-vendor.mk)

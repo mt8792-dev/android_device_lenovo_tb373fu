@@ -4,6 +4,7 @@ import /vendor/etc/init/hw/init.mt8792.usb.rc
 import /vendor/etc/init/hw/init.mtkgki.rc
 import /vendor/etc/init/hw/init.project.rc
 import /vendor/etc/init/hw/init.sensor_2_0.rc
+import /vendor/etc/init/hw/init.debug.rc
 
 on early-init
     write /sys/module/drm/parameters/vblankoffdelay -1
@@ -61,6 +62,8 @@ on post-fs
 
     chown system system /mnt/vendor/protect_s
     chmod 0770 /mnt/vendor/protect_s
+
+    start
 
 on post-fs-data
     wait_for_prop vendor.all.modules.ready 1
